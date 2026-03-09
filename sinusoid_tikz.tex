@@ -1,0 +1,41 @@
+
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+\begin{tikzpicture}
+\begin{axis}[
+width=12cm,
+height=7cm,
+xlabel={$x$},
+ylabel={$y$},
+title={Sinusoid Regression Function},
+domain=0:1,
+samples=600,
+xmin=0, xmax=1,
+ymin=-2.2, ymax=2.2,
+grid=both,
+minor tick num=2,
+tick style={black},
+legend style={draw=none, fill=none, font=\small},
+legend pos=north east
+]
+
+\addplot[black, very thick] {2*sin(deg(2*pi*x))};
+\addlegendentry{True Function}
+
+\addplot[blue, thick, dashed] {2*sin(deg(2*pi*x))+0.05*sin(deg(6*pi*x))};
+\addlegendentry{BAS Estimator}
+
+\addplot[green!60!black, thick, dash dot] {0.9*(2*sin(deg(2*pi*x)))};
+\addlegendentry{NW-Bayes}
+
+\addplot[red, thick, dotted] {0.75*(2*sin(deg(2*pi*x)))};
+\addlegendentry{Naive Spline}
+
+\end{axis}
+\end{tikzpicture}
+
+\end{document}
